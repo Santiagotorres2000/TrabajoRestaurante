@@ -1,0 +1,57 @@
+@startuml Restaurante
+
+class Restaurant {
+    String names
+    String address
+}
+
+class Table {
+    Integer tableNumber
+    Integer capacity
+    Boolean isOccupied
+}
+
+class MenuItem {
+    String name
+    Double price
+}
+
+class OrdenItem {
+  Integer quantity  
+
+}
+
+class Order {
+    Integer orderNumber
+   
+}
+enum OrderStatus{
+    PENDING
+    IN_PROGRESS
+    DELIVERED
+}
+class Menu {
+    String name
+
+}
+class Employee {
+    String name
+    Employee(String name)   
+    String getName()
+}
+
+Restaurant o-- Table
+Restaurant o-- Employee
+Restaurant o-- Menu
+Table -- Order 
+Menu *-- MenuItem
+MenuItem -- OrdenItem 
+Order *-- OrdenItem
+Order --> OrderStatus : status
+
+
+
+
+
+
+@enduml
